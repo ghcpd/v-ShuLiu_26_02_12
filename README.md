@@ -87,6 +87,17 @@ x.add_column("Annual Rainfall",[600.5, 1146.4, 1714.7, 619.5, 1214.8, 646.9,
 869.4])
 ```
 
+#### Auto-index (row numbers)
+
+If you want a simple numbered index column on the left side of your table you can
+use the `add_autoindex` method. The column will contain 1-based row numbers and
+inherits the table's current alignment settings.
+
+```python
+x.add_autoindex()            # default header: "Index"
+x.add_autoindex(fieldname="#")  # custom header name
+```
+
 #### Mixing and matching
 
 If you really want to, you can even mix and match `add_row` and `add_column` and build

@@ -1087,6 +1087,43 @@ class PrettyTable:
                 f"{len(self._rows)}"
             )
 
+    def add_autoindex(self, fieldname: str = "Index") -> None:
+        """Insert a 1-based auto-incrementing index column at the left of the table.
+
+        The new column is inserted as the first (leftmost) field. Index values
+        are 1, 2, 3, ... following the current row order. The column's horizontal
+        alignment will follow the table's current default alignment settings.
+
+        Parameters
+        ----------
+        fieldname:
+            Optional name for the index column (defaults to ``"Index"``).
+        """
+
+        # Ensure a string field name
+        fieldname = str(fieldname)
+
+        # Determine horizontal/vertical alignment for the new column from
+        # existing settings (fall back to centre/top)
+        if self._field_names:
+            first_field = self._field_names[0]
+            horz_align = self._align.get(first_field, "c")
+            vert_align = self._valign.get(first_field, "t")
+        else:
+            horz_align = "c"
+            vert_align = "t"
+
+        # Insert the new field at the left and set its alignment
+        self._field_names.insert(0, fieldname)
+        self._align[fieldname] = horz_align
+        self._valign[fieldname] = vert_align
+
+        # Prepend 1-based index values to existing rows
+        for i, row in enumerate(self._rows, start=1):
+            row.insert(0, i)
+
+        return None
+
     def del_column(self, fieldname):
 
         """Delete a column from the table

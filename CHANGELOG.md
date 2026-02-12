@@ -1,5 +1,7 @@
 # PrettyTable 1.0.1 and newer
 
+- Added `add_autoindex()` to insert a 1-based index column on the left of a table (default header: `"Index"`).
+
 See GitHub Releases:
 
 - https://github.com/jazzband/prettytable/releases
