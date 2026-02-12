@@ -45,4 +45,9 @@ except ImportError:
     # <Python 3.7 and lower
     import importlib_metadata
 
-__version__ = importlib_metadata.version(__name__)
+try:
+    __version__ = importlib_metadata.version(__name__)
+except Exception:
+    # When running from source (not installed), package metadata may be missing.
+    # Provide a sensible fallback so imports work when running tests from the repo.
+    __version__ = "0+unknown"
