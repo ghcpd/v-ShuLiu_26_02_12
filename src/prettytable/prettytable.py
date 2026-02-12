@@ -1107,6 +1107,21 @@ class PrettyTable:
         for row in self._rows:
             del row[col_index]
 
+    def add_autoindex(self, fieldname: str = "Index") -> None:
+        """Add a 1-based auto-incrementing index column on the left side of the table.
+
+        Arguments:
+
+        fieldname - name of the index column (default: "Index")"""
+
+        # Insert the field name at the beginning
+        self._field_names.insert(0, fieldname)
+        self._align[fieldname] = "c"
+        self._valign[fieldname] = "t"
+        # Insert index values at the beginning of each row
+        for i, row in enumerate(self._rows):
+            row.insert(0, i + 1)
+
     def clear_rows(self):
 
         """Delete all rows from the table but keep the current field names"""

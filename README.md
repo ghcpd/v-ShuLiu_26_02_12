@@ -87,6 +87,27 @@ x.add_column("Annual Rainfall",[600.5, 1146.4, 1714.7, 619.5, 1214.8, 646.9,
 869.4])
 ```
 
+#### Adding an auto-incrementing index column
+
+If you want a numbered first column without building it yourself, you can use the
+`add_autoindex` method. It inserts a 1-based index column on the left side of the table:
+
+```python
+x = PrettyTable()
+x.field_names = ["City name", "Area", "Population"]
+x.add_row(["Adelaide", 1295, 1158259])
+x.add_row(["Brisbane", 5905, 1857594])
+x.add_row(["Darwin", 112, 120900])
+x.add_autoindex()
+print(x)
+```
+
+You can also customize the column header name:
+
+```python
+x.add_autoindex(fieldname="Row #")
+```
+
 #### Mixing and matching
 
 If you really want to, you can even mix and match `add_row` and `add_column` and build
