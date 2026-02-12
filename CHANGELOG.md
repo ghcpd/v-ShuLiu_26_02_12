@@ -4,6 +4,8 @@ See GitHub Releases:
 
 - https://github.com/jazzband/prettytable/releases
 
+- Added `add_autoindex()` method to add a 1-based auto-incrementing index column to the left of the table.
+
 # PrettyTable 1.0 - October 4, 2020
 
 - Dropped support for EOL Python 2.4-2.6 and 3.0-3.4.
