@@ -94,6 +94,19 @@ some of your table in one way and some of it in the other. Tables built this way
 kind of confusing for other people to read, though, so don't do this unless you have a
 good reason.
 
+#### Adding an auto-incrementing index column
+
+You can add a 1-based auto-incrementing index column to the left of the table using the
+`add_autoindex` method. This method takes an optional `fieldname` argument to customize
+the column header (default is "Index"):
+
+```python
+x.field_names = ["City name", "Area", "Population", "Annual Rainfall"]
+x.add_row(["Adelaide", 1295, 1158259, 600.5])
+x.add_row(["Brisbane", 5905, 1857594, 1146.4])
+x.add_autoindex()  # Adds "Index" column with values 1, 2, ...
+```
+
 #### Importing data from a CSV file
 
 If you have your table data in a comma-separated values file (.csv), you can read this
