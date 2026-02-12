@@ -87,6 +87,21 @@ x.add_column("Annual Rainfall",[600.5, 1146.4, 1714.7, 619.5, 1214.8, 646.9,
 869.4])
 ```
 
+#### Auto-index column (new)
+
+If you'd like an automatic 1-based index column on the left side of the table, use
+`add_autoindex`. By default the header is ``"Index"`` but you can pass a custom
+name with the ``fieldname`` parameter:
+
+```python
+x.field_names = ["City name", "Area", "Population"]
+# add rows as usual...
+# Insert an auto-incrementing index at the left
+x.add_autoindex()            # header "Index", values 1,2,3,...
+# or
+x.add_autoindex(fieldname="Row #")
+```
+
 #### Mixing and matching
 
 If you really want to, you can even mix and match `add_row` and `add_column` and build

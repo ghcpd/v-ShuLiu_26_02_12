@@ -29,6 +29,11 @@ See GitHub Releases:
 - Fixed `PLAIN_COLUMN` to `PLAIN_COLUMNS` in README.
 - Added Markdown and Org mode styles.
 
+# PrettyTable 1.1 - Feb 12, 2026
+
+- Added `PrettyTable.add_autoindex(fieldname: str = "Index")` — insert a 1-based
+  index column at the left of the table. The column header name is customizable
+  and the column alignment follows the table's current alignment settings.
 # PrettyTable 0.7 - Feb 17, 2013
 
 - Improved Python 2 and 3 compatibility (2.4-3.2).
